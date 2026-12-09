@@ -340,6 +340,47 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid var(-
 .sg-lightbox-close:focus-visible{outline:2px solid var(--cyan);outline-offset:3px}
 @media(max-width:600px){.sg-lightbox{padding:14px}.sg-lightbox img{max-width:96vw;max-height:82vh}.sg-lightbox-close{top:10px;right:10px}}
 </style>
+
+<style>
+/* Tools I Use: clickable 3D software-icon showcase */
+.tool-skill{appearance:none;-webkit-appearance:none;width:100%;color:inherit;cursor:pointer;gap:9px;align-content:center;justify-items:center;overflow:hidden}
+.tool-skill>span:not(.tool-card-mark){position:relative;z-index:1}
+.tool-skill small{font:600 10px 'DM Sans',sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#77869a;position:relative;z-index:1}
+.tool-card-mark{width:54px;height:54px;display:grid;place-items:center;border-radius:13px;font:800 27px Manrope;letter-spacing:-2px;position:relative;z-index:1;box-shadow:8px 10px 0 rgba(0,0,0,.28),0 12px 28px rgba(0,0,0,.28),inset 1px 1px 0 rgba(255,255,255,.45);transform:perspective(500px) rotateX(8deg) rotateY(-12deg);transition:transform .35s,filter .35s}
+.tool-card-mark.ps{background:linear-gradient(145deg,#173d69,#071a34);color:#31a8ff;border:1px solid #2d8dd3}
+.tool-card-mark.ai-orange{background:linear-gradient(145deg,#5d2b12,#241007);color:#ff9a35;border:1px solid #f18b2c}
+.tool-card-mark.pr{background:linear-gradient(145deg,#35216e,#160d36);color:#d6a5ff;border:1px solid #a56bdf}
+.tool-card-mark.ae{background:linear-gradient(145deg,#24236d,#0c103a);color:#b6b4ff;border:1px solid #7774e8}
+.tool-card-mark.ai-mark{background:linear-gradient(145deg,#1b6670,#102337);color:#7ff7ff;border:1px solid #37dce8;font-size:31px}
+.tool-skill:hover .tool-card-mark,.tool-skill:focus-visible .tool-card-mark{transform:perspective(500px) rotateX(-8deg) rotateY(16deg) translateY(-5px) scale(1.08);filter:drop-shadow(0 0 15px rgba(25,230,255,.35))}
+.tool-skill:focus-visible{outline:2px solid var(--cyan);outline-offset:4px}
+.tool-showcase{position:fixed;inset:0;z-index:2147483000;display:none;place-items:center;padding:22px;background:rgba(2,5,10,.88);backdrop-filter:blur(18px)}
+.tool-showcase.is-open{display:grid;animation:toolFadeIn .25s ease both}
+.tool-showcase-panel{width:min(560px,94vw);min-height:440px;position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:54px 28px 42px;border:1px solid rgba(25,230,255,.25);border-radius:30px;overflow:hidden;background:radial-gradient(circle at 50% 43%,rgba(25,230,255,.13),transparent 42%),linear-gradient(145deg,#111b2a,#070b12 70%);box-shadow:0 35px 100px rgba(0,0,0,.65),0 0 55px rgba(25,230,255,.1);perspective:1000px}
+.tool-showcase-panel:before{content:"";position:absolute;inset:12px;border:1px solid rgba(255,255,255,.055);border-radius:22px;pointer-events:none}
+.tool-showcase-close{position:absolute;right:17px;top:14px;width:40px;height:40px;border:1px solid rgba(255,255,255,.15);border-radius:50%;background:rgba(255,255,255,.06);color:#fff;font-size:25px;cursor:pointer;z-index:5}
+.tool-orbit{width:220px;height:220px;display:grid;place-items:center;position:relative;margin:0 auto 26px;transform-style:preserve-3d;animation:toolFloat 4s ease-in-out infinite}
+.tool-orbit:before,.tool-orbit:after{content:"";position:absolute;inset:14px;border:1px solid rgba(25,230,255,.38);border-radius:50%;transform:rotateX(68deg) rotateZ(-18deg);box-shadow:0 0 22px rgba(25,230,255,.12)}
+.tool-orbit:before{animation:toolOrbitSpinReverse 7s linear infinite;box-shadow:0 0 18px rgba(25,230,255,.2),inset 0 0 12px rgba(25,230,255,.08)}
+.tool-orbit:after{inset:0;border-color:rgba(169,119,255,.34);transform:rotateY(68deg) rotateZ(25deg);animation:toolOrbitSpin 9s linear infinite}
+.tool-big-mark{width:132px;height:132px;display:grid;place-items:center;border-radius:29px;font:800 68px Manrope;letter-spacing:-5px;position:relative;z-index:2;transform:translateZ(55px) rotateX(8deg) rotateY(-12deg);box-shadow:18px 22px 0 rgba(0,0,0,.28),0 28px 55px rgba(0,0,0,.55),inset 2px 2px 0 rgba(255,255,255,.48);animation:toolIconTurn 5s ease-in-out infinite}
+.tool-big-mark.ps{background:linear-gradient(145deg,#1c5b91,#071a34);color:#31a8ff;border:1px solid #36a7f4}
+.tool-big-mark.ai-orange{background:linear-gradient(145deg,#873e17,#241007);color:#ff9a35;border:1px solid #ff9a35}
+.tool-big-mark.pr{background:linear-gradient(145deg,#5532a2,#160d36);color:#d6a5ff;border:1px solid #b98aff}
+.tool-big-mark.ae{background:linear-gradient(145deg,#3837a0,#0c103a);color:#b6b4ff;border:1px solid #8885ff}
+.tool-big-mark.ai-mark{background:linear-gradient(145deg,#16838b,#102337);color:#9bffff;border:1px solid #58f4f4;font-size:78px;letter-spacing:0}
+.tool-showcase-kicker{color:var(--cyan);font:800 10px 'DM Sans',sans-serif;letter-spacing:.22em;text-transform:uppercase;margin-bottom:12px}
+.tool-showcase-title{font:800 clamp(27px,5vw,38px) Manrope;letter-spacing:-.04em;color:#f5f9ff}
+.tool-showcase-desc{max-width:360px;margin-top:12px;color:#98a7ba;font-size:13px;line-height:1.7}
+@keyframes toolFadeIn{from{opacity:0}to{opacity:1}}
+@keyframes toolFloat{0%,100%{transform:translateY(0) rotateX(0)}50%{transform:translateY(-12px) rotateX(5deg)}}
+@keyframes toolOrbitSpin{to{transform:rotateY(68deg) rotateZ(385deg)}}
+@keyframes toolOrbitSpinReverse{from{transform:rotateX(68deg) rotateZ(-18deg)}to{transform:rotateX(68deg) rotateZ(342deg)}}
+@keyframes toolIconTurn{0%,100%{transform:translateZ(55px) rotateX(8deg) rotateY(-12deg)}50%{transform:translateZ(75px) rotateX(-7deg) rotateY(13deg)}}
+@media(max-width:600px){.tool-showcase-panel{min-height:390px;padding:48px 18px 32px}.tool-orbit{width:185px;height:185px}.tool-big-mark{width:112px;height:112px;font-size:58px}.tool-big-mark.ai-mark{font-size:68px}}
+@media(prefers-reduced-motion:reduce){.tool-orbit,.tool-orbit:before,.tool-orbit:after,.tool-big-mark{animation:none!important}}
+</style>
+
 </head>
 <body>
 
@@ -450,11 +491,11 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid var(-
   <p class="kicker">My Toolkit</p>
   <h2>Tools I Use</h2>
   <div class="skills-grid">
-    <div class="skill tilt-card">Adobe Photoshop</div>
-    <div class="skill tilt-card">Adobe Illustrator</div>
-    <div class="skill tilt-card">Adobe Premiere Pro</div>
-    <div class="skill tilt-card">Adobe After Effects</div>
-    <div class="skill tilt-card">AI</div>
+    <button class="skill tilt-card tool-skill" type="button" data-tool="photoshop" aria-label="View Adobe Photoshop 3D animation"><span class="tool-card-mark ps">Ps</span><span>Adobe Photoshop</span><small>Click to explore</small></button>
+    <button class="skill tilt-card tool-skill" type="button" data-tool="illustrator" aria-label="View Adobe Illustrator 3D animation"><span class="tool-card-mark ai-orange">Ai</span><span>Adobe Illustrator</span><small>Click to explore</small></button>
+    <button class="skill tilt-card tool-skill" type="button" data-tool="premiere" aria-label="View Adobe Premiere Pro 3D animation"><span class="tool-card-mark pr">Pr</span><span>Adobe Premiere Pro</span><small>Click to explore</small></button>
+    <button class="skill tilt-card tool-skill" type="button" data-tool="aftereffects" aria-label="View Adobe After Effects 3D animation"><span class="tool-card-mark ae">Ae</span><span>Adobe After Effects</span><small>Click to explore</small></button>
+    <button class="skill tilt-card tool-skill" type="button" data-tool="ai" aria-label="View AI 3D animation"><span class="tool-card-mark ai-mark">✳</span><span>AI</span><small>Click to explore</small></button>
   </div>
 </section>
 
@@ -1392,6 +1433,45 @@ addEventListener("keydown",e=>{if(e.key==="Escape")closeProject()});
   const observer = new MutationObserver(sync);
   observer.observe(stage, {subtree:true, attributes:true, attributeFilter:['class']});
   sync();
+})();
+</script>
+
+
+<div class="tool-showcase" id="toolShowcase" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="toolShowcaseTitle">
+  <div class="tool-showcase-panel">
+    <button class="tool-showcase-close" type="button" aria-label="Close">×</button>
+    <div class="tool-orbit"><div class="tool-big-mark" id="toolBigMark">Ps</div></div>
+    <p class="tool-showcase-kicker">Creative toolkit</p>
+    <h3 class="tool-showcase-title" id="toolShowcaseTitle">Adobe Photoshop</h3>
+    <p class="tool-showcase-desc" id="toolShowcaseDesc">A closer look at one of the creative tools I use.</p>
+  </div>
+</div>
+<script>
+(() => {
+  const data = {
+    photoshop: {name:'Adobe Photoshop', mark:'Ps', cls:'ps', desc:'Digital image editing, photo manipulation and creative visual design.'},
+    illustrator: {name:'Adobe Illustrator', mark:'Ai', cls:'ai-orange', desc:'Vector illustration, logo design and scalable brand graphics.'},
+    premiere: {name:'Adobe Premiere Pro', mark:'Pr', cls:'pr', desc:'Professional video editing, storytelling and cinematic sequences.'},
+    aftereffects: {name:'Adobe After Effects', mark:'Ae', cls:'ae', desc:'Motion graphics, visual effects and animated compositions.'},
+    ai: {name:'Artificial Intelligence', mark:'🤖', cls:'ai-mark', desc:'Exploring smarter creative workflows and AI-powered visual ideas.'}
+  };
+  const modal = document.getElementById('toolShowcase');
+  if (!modal) return;
+  const mark = document.getElementById('toolBigMark');
+  const title = document.getElementById('toolShowcaseTitle');
+  const desc = document.getElementById('toolShowcaseDesc');
+  const closeBtn = modal.querySelector('.tool-showcase-close');
+  let lastFocus = null;
+  function close(){modal.classList.remove('is-open');modal.setAttribute('aria-hidden','true');document.body.style.overflow='';if(lastFocus)lastFocus.focus();}
+  document.querySelectorAll('.tool-skill').forEach(card => card.addEventListener('click', () => {
+    const item = data[card.dataset.tool]; if(!item) return;
+    lastFocus = card; mark.className = 'tool-big-mark ' + item.cls; mark.textContent = item.mark;
+    title.textContent = item.name; desc.textContent = item.desc;
+    modal.classList.add('is-open');modal.setAttribute('aria-hidden','false');document.body.style.overflow='hidden';closeBtn.focus();
+  }));
+  closeBtn.addEventListener('click', close);
+  modal.addEventListener('click', e => {if(e.target === modal) close();});
+  document.addEventListener('keydown', e => {if(e.key === 'Escape' && modal.classList.contains('is-open')) close();});
 })();
 </script>
 
